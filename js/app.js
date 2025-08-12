@@ -1,45 +1,52 @@
 // register
 
-const register = document.createElement('div');
+function createRegister() {
+  const register = document.createElement('div');
+  register.classList.add('register');
 
-register.classList.add('register');
+  const title = document.createElement('h1');
+  title.textContent = 'Create Your Character';
+  register.appendChild(title);
 
-const title = document.createElement('h1');
-title.textContent = 'Create Your Character';
-register.appendChild(title);
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.placeholder = 'What is your name ?';
+  input.id = 'character-name';
+  register.appendChild(input);
 
-const input = document.createElement('input');
-input.type = 'text';
-input.placeholder = 'What is your name ?';
-input.id = 'character-name';
-register.appendChild(input);
+  const createCharacterBTN = document.createElement('button');
+  createCharacterBTN.textContent = 'Create Character';
+  createCharacterBTN.id = 'start-game';
+  register.appendChild(createCharacterBTN);
 
-const createCharacterBTN = document.createElement('button');
-createCharacterBTN.textContent = 'Create Character';
-createCharacterBTN.id = 'start-game';
-register.appendChild(createCharacterBTN);
+  createCharacterBTN.addEventListener('click', () => {
+    const name = input.value;
 
-createCharacterBTN.addEventListener('click', () => {
-  const name = input.value;
+    if (!name) {
+      return;
+    }
 
-  if (!name) {
-    return;
-  }
+    localStorage.setItem('playerName', name);
+    createCharacterBTN.removeEventListener();
+    wrapper.removeChild(register);
+    wrapper.appendChild(header);
+  });
+  return register;
+}
 
-  localStorage.setItem('playerName', name);
-});
+function createWrapper() {
+  const wrapper = document.createElement('div');
+  wrapper.classList.add('wrapper');
+  return wrapper;
+}
 
 // Game
-const bodyElement = document.querySelector('body');
-const APP = document.createElement('div');
-const wrapper = document.createElement('div');
-const header = document.createElement('div');
+function init() {
+  const bodyElement = document.querySelector('body');
+  const wrapper = createWrapper();
+  bodyElement.appendChild(wrapper);
+  const register = createRegister();
+  wrapper.appendChild(register);
+}
 
-wrapper.classList.add('wrapper');
-APP.classList.add('app');
-header.classList.add('header');
-
-bodyElement.appendChild(wrapper);
-wrapper.appendChild(APP);
-wrapper.appendChild(header);
-wrapper.appendChild(register);
+init();

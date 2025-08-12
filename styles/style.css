@@ -32,5 +32,13 @@ body {
 }
 
 .register {
-  width: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  width: 500px;
+}
+
+.register > h1 {
 }
