@@ -1,5 +1,7 @@
-// register
+//global
+const bodyElement = document.querySelector('body');
 
+// register
 function createRegister() {
   const register = document.createElement('div');
   register.classList.add('register');
@@ -27,9 +29,8 @@ function createRegister() {
     }
 
     localStorage.setItem('playerName', name);
-    createCharacterBTN.removeEventListener();
-    wrapper.removeChild(register);
-    wrapper.appendChild(header);
+    removeFromWrapper(register);
+    createHeader();
   });
   return register;
 }
@@ -40,6 +41,55 @@ function createWrapper() {
   return wrapper;
 }
 
+function removeFromWrapper(element) {
+  const wrapper = document.querySelector('.wrapper');
+  wrapper.removeChild(element);
+}
+
+function addToWrapper(element) {
+  const wrapper = document.querySelector('.wrapper');
+  wrapper.appendChild(element);
+}
+
+function createHeader() {
+  const header = document.createElement('div');
+  header.classList.add('header');
+  bodyElement.appendChild(header);
+
+  const iconsWrapper = document.createElement('div');
+  iconsWrapper.classList.add('icons-wrapper');
+
+  const buttons = [
+    {
+      img: '../assets/icons/home.svg',
+      onClick: () => console.log('go home'),
+    },
+    {
+      img: '../assets/icons/character.svg',
+      onClick: () => console.log('go character'),
+    },
+    {
+      img: '../assets/icons/settings.svg',
+      onClick: () => console.log('go settings'),
+    },
+  ];
+
+  buttons.forEach((e) => {
+    const btn = document.createElement('button');
+
+    const img = document.createElement('img');
+    img.src = e.img;
+
+    btn.appendChild(img);
+    btn.addEventListener('click', e.onClick);
+
+    iconsWrapper.appendChild(btn);
+  });
+
+  header.appendChild(iconsWrapper);
+  return header;
+}
+
 // Game
 function init() {
   const bodyElement = document.querySelector('body');
@@ -47,6 +97,7 @@ function init() {
   bodyElement.appendChild(wrapper);
   const register = createRegister();
   wrapper.appendChild(register);
+  // const header = createHeader();
 }
 
 init();

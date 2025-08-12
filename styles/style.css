@@ -7,8 +7,7 @@
 body {
   height: 100vh;
   display: flex;
-  justify-content: center;
-  align-items: center;
+  flex-direction: column;
 }
 
 .app {
@@ -25,9 +24,10 @@ body {
 }
 
 .header {
+  width: 100%;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   background-color: rgb(80, 80, 80);
 }
 
@@ -40,5 +40,8 @@ body {
   width: 500px;
 }
 
-.register > h1 {
+.icons-wrapper {
+  display: flex;
+  padding: 10px 20px;
+  gap: 10px;
 }
