@@ -18,7 +18,7 @@ function saveStatus() {
 function loadStatus() {
   const saved = localStorage.getItem('player');
   if (saved) {
-    playerData = JSON.parse(saved);
+    player = JSON.parse(saved);
   }
 }
 
@@ -59,6 +59,7 @@ function createRegister() {
     removeFromWrapper();
     createMain();
   });
+
   return register;
 }
 // Wrapper
