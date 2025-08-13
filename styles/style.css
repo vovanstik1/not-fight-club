@@ -50,3 +50,34 @@ body {
   padding: 10px 20px;
   gap: 10px;
 }
+
+.character-wrapper {
+  display: flex;
+  gap: 25px;
+}
+
+.stats-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.green {
+  color: greenyellow;
+}
+
+.red {
+  color: red;
+}
+.img-wrapper {
+  border: 1px solid rgb(0, 0, 0);
+  border-radius: 15px;
+  height: 350px;
+  position: relative;
+  width: 300px;
+}
+
+.img-wrapper > img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}

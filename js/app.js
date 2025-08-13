@@ -1,6 +1,32 @@
 //global
 const bodyElement = document.querySelector('body');
 
+let player = {
+  name: '',
+  avatar: '../assets/avatars/default.png',
+  wins: 0,
+  losses: 0,
+  hp: null,
+  hpEnemy: null,
+  logs: '',
+};
+
+function saveStatus() {
+  localStorage.setItem('player', JSON.stringify(player));
+}
+
+function loadStatus() {
+  const saved = localStorage.getItem('player');
+  if (saved) {
+    playerData = JSON.parse(saved);
+  }
+}
+
+function setPlayerName(name) {
+  player.name = name;
+  saveStatus();
+}
+
 // register
 function createRegister() {
   const register = document.createElement('div');
@@ -28,7 +54,7 @@ function createRegister() {
       return;
     }
 
-    localStorage.setItem('playerName', name);
+    setPlayerName(name);
     createHeader();
     removeFromWrapper();
     createMain();
@@ -66,11 +92,11 @@ function createHeader() {
   const buttons = [
     {
       img: '../assets/icons/home.svg',
-      onClick: () => console.log('go home'),
+      onClick: () => createMain(),
     },
     {
       img: '../assets/icons/character.svg',
-      onClick: () => console.log('go character'),
+      onClick: () => createCharacter(),
     },
     {
       img: '../assets/icons/settings.svg',
@@ -101,6 +127,44 @@ function createMain() {
   mainBTN.textContent = 'Start Fight';
 
   addToWrapper(mainBTN);
+}
+
+// character
+
+function createCharacter() {
+  removeFromWrapper();
+
+  const characterWrapper = document.createElement('div');
+  characterWrapper.classList.add('character-wrapper');
+  const characterImgWrapper = document.createElement('div');
+  characterImgWrapper.classList.add('img-wrapper');
+  const characterImg = document.createElement('img');
+
+  characterImg.src = player.avatar;
+  characterImgWrapper.appendChild(characterImg);
+
+  const characterStatsWrapper = document.createElement('div');
+  characterStatsWrapper.classList.add('stats-wrapper');
+
+  const characterStatsName = document.createElement('div');
+  characterStatsName.textContent = `${player.name}`;
+  const characterStatsWins = document.createElement('span');
+  characterStatsWins.classList.add('green');
+
+  characterStatsWins.textContent = `Wins: ${player.wins}`;
+  const characterStatsLose = document.createElement('span');
+  characterStatsLose.classList.add('red');
+  characterStatsLose.textContent = `Losses: ${player.losses}`;
+
+  characterStatsWrapper.append(
+    characterStatsName,
+    characterStatsWins,
+    characterStatsLose
+  );
+
+  characterWrapper.append(characterImgWrapper, characterStatsWrapper);
+
+  addToWrapper(characterWrapper);
 }
 // Game
 function init() {
