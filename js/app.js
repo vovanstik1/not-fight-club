@@ -29,21 +29,24 @@ function createRegister() {
     }
 
     localStorage.setItem('playerName', name);
-    removeFromWrapper(register);
     createHeader();
+    removeFromWrapper();
+    createMain();
   });
   return register;
 }
-
+// Wrapper
 function createWrapper() {
   const wrapper = document.createElement('div');
   wrapper.classList.add('wrapper');
   return wrapper;
 }
 
-function removeFromWrapper(element) {
+function removeFromWrapper() {
   const wrapper = document.querySelector('.wrapper');
-  wrapper.removeChild(element);
+  while (wrapper.firstChild) {
+    wrapper.removeChild(wrapper.firstChild);
+  }
 }
 
 function addToWrapper(element) {
@@ -51,6 +54,7 @@ function addToWrapper(element) {
   wrapper.appendChild(element);
 }
 
+// Header
 function createHeader() {
   const header = document.createElement('div');
   header.classList.add('header');
@@ -89,7 +93,15 @@ function createHeader() {
   header.appendChild(iconsWrapper);
   return header;
 }
+// Main
 
+function createMain() {
+  removeFromWrapper();
+  const mainBTN = document.createElement('button');
+  mainBTN.textContent = 'Start Fight';
+
+  addToWrapper(mainBTN);
+}
 // Game
 function init() {
   const bodyElement = document.querySelector('body');
