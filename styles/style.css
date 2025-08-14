@@ -81,3 +81,8 @@ body {
   width: 100%;
   object-fit: cover;
 }
+
+.settingsWrapper {
+  display: flex;
+  gap: 15px;
+}

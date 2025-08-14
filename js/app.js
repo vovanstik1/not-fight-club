@@ -101,7 +101,7 @@ function createHeader() {
     },
     {
       img: '../assets/icons/settings.svg',
-      onClick: () => console.log('go settings'),
+      onClick: () => createSettings(),
     },
   ];
 
@@ -166,6 +166,46 @@ function createCharacter() {
   characterWrapper.append(characterImgWrapper, characterStatsWrapper);
 
   addToWrapper(characterWrapper);
+}
+
+// settings
+
+function createSettings() {
+  removeFromWrapper();
+
+  const settingsWrapper = document.createElement('div');
+  settingsWrapper.classList.add('settingsWrapper');
+  const characterName = document.createElement('span');
+  characterName.textContent = `Player Name: ${player.name}`;
+
+  const editNameBTN = document.createElement('button');
+  editNameBTN.textContent = 'Edit Name';
+  editNameBTN.addEventListener('click', () => {
+    editNameBTN.remove();
+
+    characterName.textContent = `Player Name: `;
+    const nameInput = document.createElement('input');
+    nameInput.type = 'text';
+    nameInput.placeholder = 'Enter new name';
+    nameInput.value = player.name;
+
+    const saveNameBTN = document.createElement('button');
+    saveNameBTN.textContent = 'Save Name';
+    saveNameBTN.addEventListener('click', () => {
+      const newName = nameInput.value;
+      if (!newName) {
+        return;
+      }
+
+      setPlayerName(newName);
+      createSettings();
+    });
+
+    settingsWrapper.append(nameInput, saveNameBTN);
+  });
+
+  settingsWrapper.append(characterName, editNameBTN);
+  addToWrapper(settingsWrapper);
 }
 // Game
 function init() {
