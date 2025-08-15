@@ -144,6 +144,8 @@ function createCharacter() {
   characterImg.src = player.avatar;
   characterImgWrapper.appendChild(characterImg);
 
+  characterImgWrapper.addEventListener('click', () => createModal());
+
   const characterStatsWrapper = document.createElement('div');
   characterStatsWrapper.classList.add('stats-wrapper');
 
@@ -167,7 +169,42 @@ function createCharacter() {
 
   addToWrapper(characterWrapper);
 }
+// modal
+const cards = [
+  '../assets/avatars/default.png',
+  '../assets/avatars/default-2.png',
+];
+function createModal() {
+  const modalWrapper = document.createElement('div');
+  modalWrapper.classList.add('modal-wrapper');
+  const closeModalBtn = document.createElement('button');
+  closeModalBtn.classList.add('close-btn');
+  closeModalBtn.textContent = 'X';
+  closeModalBtn.addEventListener('click', () => {
+    modalWrapper.remove();
+  });
+  const cardWrapper = document.createElement('div');
+  cardWrapper.classList.add('card-wrapper');
+  cards.forEach((e) => {
+    const card = document.createElement('div');
 
+    const img = document.createElement('img');
+    img.src = e;
+
+    card.appendChild(img);
+    card.addEventListener('click', () => {
+      player.avatar = e;
+      saveStatus();
+      modalWrapper.remove();
+      createCharacter();
+    });
+
+    cardWrapper.appendChild(card);
+  });
+
+  modalWrapper.append(closeModalBtn, cardWrapper);
+  addToWrapper(modalWrapper);
+}
 // settings
 
 function createSettings() {
