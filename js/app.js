@@ -187,7 +187,7 @@ function createModal() {
   cardWrapper.classList.add('card-wrapper');
   cards.forEach((e) => {
     const card = document.createElement('div');
-
+    card.classList.add('card');
     const img = document.createElement('img');
     img.src = e;
 
