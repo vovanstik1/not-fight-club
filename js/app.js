@@ -126,7 +126,7 @@ function createMain() {
   removeFromWrapper();
   const mainBTN = document.createElement('button');
   mainBTN.textContent = 'Start Fight';
-
+  mainBTN.addEventListener('click', () => startFight());
   addToWrapper(mainBTN);
 }
 
@@ -174,6 +174,7 @@ const cards = [
   '../assets/avatars/default.png',
   '../assets/avatars/default-2.png',
 ];
+
 function createModal() {
   const modalWrapper = document.createElement('div');
   modalWrapper.classList.add('modal-wrapper');
@@ -244,14 +245,57 @@ function createSettings() {
   settingsWrapper.append(characterName, editNameBTN);
   addToWrapper(settingsWrapper);
 }
+// fight
+
+function startFight() {
+  removeFromWrapper();
+  loadStatus();
+  const fightWrapper = document.createElement('div');
+  fightWrapper.classList.add('fightWrapper');
+
+  function createFighter(name, avatar, currentHP, fullHP) {
+    const fighterWrapper = document.createElement('div');
+    fighterWrapper.classList.add('fighter-wrapper');
+
+    const fighterName = document.createElement('span');
+    fighterName.classList.add('fighter-name');
+    fighterName.textContent = name;
+    const fighterAvatarWrapper = document.createElement('div');
+    fighterAvatarWrapper.classList.add('avatar-wrapper');
+    const fighterAvatar = document.createElement('img');
+    fighterAvatar.classList.add('fighter-avatar');
+    fighterAvatar.src = avatar;
+    fighterAvatarWrapper.appendChild(fighterAvatar);
+
+    const hpBar = document.createElement('progress');
+    hpBar.classList.add('hp-bar');
+    hpBar.value = currentHP;
+    hpBar.max = fullHP;
+
+    fighterWrapper.append(fighterName, fighterAvatarWrapper, hpBar);
+
+    return fighterWrapper;
+  }
+
+  const main = createFighter(player.name, player.avatar, player.hp, player.hp);
+  fightWrapper.append(main);
+  addToWrapper(fightWrapper);
+}
+
 // Game
 function init() {
-  const bodyElement = document.querySelector('body');
+  loadStatus();
+
   const wrapper = createWrapper();
   bodyElement.appendChild(wrapper);
-  const register = createRegister();
-  wrapper.appendChild(register);
-  // const header = createHeader();
+
+  if (player.name) {
+    createHeader();
+    createMain();
+  } else {
+    const register = createRegister();
+    wrapper.appendChild(register);
+  }
 }
 
 init();
