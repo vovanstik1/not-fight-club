@@ -6,10 +6,43 @@ let player = {
   avatar: '../assets/avatars/default.png',
   wins: 0,
   losses: 0,
-  hp: null,
-  hpEnemy: null,
+  hp: 100,
+  maxHp: 150,
+  currentEnemy: null,
   logs: '',
 };
+
+const enemies = [
+  {
+    name: 'Hydra',
+    avatar: '../assets/avatars/hydra.png',
+    hp: 100,
+    maxHp: 100,
+    damageZone: 3,
+    defenseZone: 0,
+  },
+  {
+    name: 'Death Knight',
+    avatar: '../assets/avatars/death-knight.png',
+    hp: 120,
+    maxHp: 120,
+    damageZone: 2,
+    defenseZone: 1,
+  },
+  {
+    name: 'Knight',
+    avatar: '../assets/avatars/knight.png',
+    hp: 180,
+    maxHp: 180,
+    damageZone: 1,
+    defenseZone: 2,
+  },
+];
+
+function getRandomEnemy() {
+  const index = Math.floor(Math.random() * enemies.length);
+  return { ...enemies[index] };
+}
 
 function saveStatus() {
   localStorage.setItem('player', JSON.stringify(player));
@@ -246,10 +279,39 @@ function createSettings() {
   addToWrapper(settingsWrapper);
 }
 // fight
-
+const zones = [
+  {
+    name: 'Head',
+    src: '../assets/controls/head.png',
+  },
+  {
+    name: 'Arms',
+    src: '../assets/controls/arms.png',
+  },
+  {
+    name: 'Body',
+    src: '../assets/controls/body.png',
+  },
+  {
+    name: 'Shoulders',
+    src: '../assets/controls/shoulders.png',
+  },
+  {
+    name: 'Legs',
+    src: '../assets/controls/legs.png',
+  },
+];
 function startFight() {
   removeFromWrapper();
   loadStatus();
+
+  if (!player.currentEnemy) {
+    player.currentEnemy = getRandomEnemy();
+    player.currentEnemy.currentHP = player.currentEnemy.hp;
+    player.logs = [];
+    saveStatus();
+  }
+
   const fightWrapper = document.createElement('div');
   fightWrapper.classList.add('fightWrapper');
 
@@ -277,8 +339,54 @@ function startFight() {
     return fighterWrapper;
   }
 
-  const main = createFighter(player.name, player.avatar, player.hp, player.hp);
-  fightWrapper.append(main);
+  function createControls() {
+    const controlsWrapper = document.createElement('div');
+    controlsWrapper.classList.add('controls-wrapper');
+    const text = document.createElement('span');
+    text.textContent = 'Please pick 1 Attack zone and 2 Defense zones';
+    const zoneWrapper = document.createElement('div');
+    zoneWrapper.classList.add('zoneWrapper');
+    const attackZoneWrapper = document.createElement('div');
+    attackZoneWrapper.classList.add('attackZoneWrapper');
+    const defenseZoneZoneWrapper = document.createElement('div');
+    defenseZoneZoneWrapper.classList.add('defenseZoneZoneWrapper');
+    createZones(attackZoneWrapper);
+    createZones(defenseZoneZoneWrapper);
+
+    zoneWrapper.append(attackZoneWrapper, defenseZoneZoneWrapper);
+    controlsWrapper.append(text, zoneWrapper);
+
+    function createZones(parent) {
+      zones.forEach((e) => {
+        const btn = document.createElement('button');
+        btn.classList.add('controls-btn');
+        const img = document.createElement('img');
+        img.src = e.src;
+        img.classList.add('controls-img');
+        btn.appendChild(img);
+        btn.addEventListener('click', e.onClick);
+
+        parent.appendChild(btn);
+      });
+    }
+    return controlsWrapper;
+  }
+  const controlsWrapper = createControls();
+  const main = createFighter(
+    player.name,
+    player.avatar,
+    player.hp,
+    player.maxHp
+  );
+
+  const enemy = createFighter(
+    player.currentEnemy.name,
+    player.currentEnemy.avatar,
+    player.currentEnemy.hp,
+    player.currentEnemy.maxHp
+  );
+
+  fightWrapper.append(main, controlsWrapper, enemy);
   addToWrapper(fightWrapper);
 }
 
