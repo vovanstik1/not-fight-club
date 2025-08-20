@@ -350,11 +350,18 @@ function startFight() {
     attackZoneWrapper.classList.add('attackZoneWrapper');
     const defenseZoneZoneWrapper = document.createElement('div');
     defenseZoneZoneWrapper.classList.add('defenseZoneZoneWrapper');
+    attackZoneWrapper.textContent = '\u2694';
+    defenseZoneZoneWrapper.textContent = '\u{1F6E1}';
     createZones(attackZoneWrapper);
     createZones(defenseZoneZoneWrapper);
 
     zoneWrapper.append(attackZoneWrapper, defenseZoneZoneWrapper);
-    controlsWrapper.append(text, zoneWrapper);
+
+    const startFightBTN = document.createElement('button');
+    startFightBTN.classList.add('startFightBTN');
+    startFightBTN.textContent = 'Fight';
+
+    controlsWrapper.append(text, zoneWrapper, startFightBTN);
 
     function createZones(parent) {
       zones.forEach((e) => {
@@ -371,6 +378,14 @@ function startFight() {
     }
     return controlsWrapper;
   }
+
+  function createLogs() {
+    const logsWrapper = document.createElement('div');
+    logsWrapper.classList.add('logsWrapper');
+
+    return logsWrapper;
+  }
+  const logs = createLogs();
   const controlsWrapper = createControls();
   const main = createFighter(
     player.name,
@@ -388,6 +403,7 @@ function startFight() {
 
   fightWrapper.append(main, controlsWrapper, enemy);
   addToWrapper(fightWrapper);
+  addToWrapper(logs);
 }
 
 // Game

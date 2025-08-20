@@ -206,7 +206,15 @@ body {
 
 .attackZoneWrapper,
 .defenseZoneZoneWrapper {
+  font-size: 45px;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 10px;
+}
+
+.logsWrapper {
+  height: 20%;
+  overflow-y: auto;
+  background-color: aliceblue;
 }
