@@ -338,44 +338,84 @@ function startFight() {
 
     return fighterWrapper;
   }
+  let selectedAttack = null;
+  let selectedDefense = [];
 
   function createControls() {
     const controlsWrapper = document.createElement('div');
     controlsWrapper.classList.add('controls-wrapper');
+
     const text = document.createElement('span');
     text.textContent = 'Please pick 1 Attack zone and 2 Defense zones';
+
     const zoneWrapper = document.createElement('div');
     zoneWrapper.classList.add('zoneWrapper');
+
+    // Атака
     const attackZoneWrapper = document.createElement('div');
     attackZoneWrapper.classList.add('attackZoneWrapper');
-    const defenseZoneZoneWrapper = document.createElement('div');
-    defenseZoneZoneWrapper.classList.add('defenseZoneZoneWrapper');
-    attackZoneWrapper.textContent = '\u2694';
-    defenseZoneZoneWrapper.textContent = '\u{1F6E1}';
-    createZones(attackZoneWrapper);
-    createZones(defenseZoneZoneWrapper);
+    attackZoneWrapper.textContent = '\u2694'; // меч
 
-    zoneWrapper.append(attackZoneWrapper, defenseZoneZoneWrapper);
+    // Защита
+    const defenseZoneWrapper = document.createElement('div');
+    defenseZoneWrapper.classList.add('defenseZoneWrapper');
+    defenseZoneWrapper.textContent = '\u{1F6E1}'; // щит
+
+    createZones(attackZoneWrapper, 'attack');
+    createZones(defenseZoneWrapper, 'defense');
+
+    zoneWrapper.append(attackZoneWrapper, defenseZoneWrapper);
 
     const startFightBTN = document.createElement('button');
     startFightBTN.classList.add('startFightBTN');
     startFightBTN.textContent = 'Fight';
+    startFightBTN.disabled = true;
+
+    startFightBTN.addEventListener('click', () => {
+      console.log('Selected attack:', selectedAttack);
+      console.log('Selected defense:', selectedDefense);
+    });
 
     controlsWrapper.append(text, zoneWrapper, startFightBTN);
 
-    function createZones(parent) {
+    function createZones(parent, type) {
       zones.forEach((e) => {
         const btn = document.createElement('button');
         btn.classList.add('controls-btn');
+
         const img = document.createElement('img');
         img.src = e.src;
         img.classList.add('controls-img');
         btn.appendChild(img);
-        btn.addEventListener('click', e.onClick);
+
+        btn.addEventListener('click', () => {
+          if (type === 'attack') {
+            selectedAttack = e.name;
+            [...parent.querySelectorAll('.controls-btn')].forEach((b) =>
+              b.classList.remove('active')
+            );
+            btn.classList.add('active');
+          } else if (type === 'defense') {
+            if (btn.classList.contains('active')) {
+              btn.classList.remove('active');
+              selectedDefense = selectedDefense.filter((d) => d !== e.name);
+            } else if (selectedDefense.length < 2) {
+              btn.classList.add('active');
+              selectedDefense.push(e.name);
+            }
+          }
+
+          if (selectedAttack && selectedDefense.length === 2) {
+            startFightBTN.disabled = false;
+          } else {
+            startFightBTN.disabled = true;
+          }
+        });
 
         parent.appendChild(btn);
       });
     }
+
     return controlsWrapper;
   }
 
