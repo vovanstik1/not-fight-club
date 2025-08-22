@@ -315,7 +315,7 @@ function startFight() {
   const fightWrapper = document.createElement('div');
   fightWrapper.classList.add('fightWrapper');
 
-  function createFighter(name, avatar, currentHP, fullHP) {
+  function createFighter(name, avatar, currentHP, fullHP, type) {
     const fighterWrapper = document.createElement('div');
     fighterWrapper.classList.add('fighter-wrapper');
 
@@ -329,17 +329,147 @@ function startFight() {
     fighterAvatar.src = avatar;
     fighterAvatarWrapper.appendChild(fighterAvatar);
 
+    const hpWrapper = document.createElement('div');
+    hpWrapper.classList.add('hp-wrapper');
+
     const hpBar = document.createElement('progress');
     hpBar.classList.add('hp-bar');
+    hpBar.classList.add(type === 'player' ? 'player-hp' : 'enemy-hp');
     hpBar.value = currentHP;
     hpBar.max = fullHP;
 
-    fighterWrapper.append(fighterName, fighterAvatarWrapper, hpBar);
+    const hpText = document.createElement('span');
+    hpText.classList.add('hp-text');
+    hpText.classList.add(
+      type === 'player' ? 'player-hp-text' : 'enemy-hp-text'
+    );
+    hpText.textContent = `${currentHP} / ${fullHP}`;
+
+    hpWrapper.append(hpBar, hpText);
+
+    fighterWrapper.append(fighterName, fighterAvatarWrapper, hpWrapper);
 
     return fighterWrapper;
   }
+
   let selectedAttack = null;
   let selectedDefense = [];
+
+  function getRandomZones(count) {
+    const shuffled = [...zones].sort(() => 0.5 - Math.random());
+    return shuffled.slice(0, count).map((z) => z.name);
+  }
+
+  function fightTurn(selectedAttack, selectedDefense, logsWrapper, updateUI) {
+    const enemy = player.currentEnemy;
+
+    const enemyAttacks = getRandomZones(enemy.damageZone);
+    const enemyDefenses = getRandomZones(enemy.defenseZone);
+
+    if (enemyDefenses.includes(selectedAttack)) {
+      player.logs.push(
+        `${player.name} attacked ${enemy.name} to ${selectedAttack}, but it was blocked!`
+      );
+    } else {
+      enemy.currentHP -= 10;
+      player.logs.push(
+        `${player.name} attacked ${enemy.name} to ${selectedAttack} and dealt 10 damage.`
+      );
+    }
+
+    enemyAttacks.forEach((zone) => {
+      if (selectedDefense.includes(zone)) {
+        player.logs.push(
+          `${enemy.name} attacked ${player.name} to ${zone}, but ${player.name} blocked it!`
+        );
+      } else {
+        player.hp -= 10;
+        player.logs.push(
+          `${enemy.name} attacked ${player.name} to ${zone} and dealt 10 damage.`
+        );
+      }
+    });
+
+    saveStatus();
+
+    updateUI();
+
+    if (enemy.currentHP <= 0) {
+      player.wins++;
+      player.logs.push(`${player.name} defeated ${enemy.name}!`);
+
+      player.hp = player.maxHp;
+      player.currentEnemy = null;
+
+      saveStatus();
+      updateUI(true);
+    } else if (player.hp <= 0) {
+      player.losses++;
+      player.logs.push(`${enemy.name} defeated ${player.name}...`);
+
+      player.hp = player.maxHp;
+      player.currentEnemy = null;
+
+      saveStatus();
+      updateUI(true);
+    }
+  }
+
+  function updateHP(type, current, max) {
+    const barSelector = type === 'player' ? '.player-hp' : '.enemy-hp';
+    const textSelector =
+      type === 'player' ? '.player-hp-text' : '.enemy-hp-text';
+
+    const hpBar = document.querySelector(barSelector);
+    const hpText = document.querySelector(textSelector);
+
+    if (hpBar) {
+      hpBar.value = current;
+      hpBar.max = max;
+    }
+
+    if (hpText) {
+      hpText.textContent = `${current} / ${max}`;
+    }
+  }
+
+  function updateUI(end = false) {
+    updateHP('player', player.hp, player.maxHp);
+    updateHP(
+      'enemy',
+      player.currentEnemy?.currentHP || 0,
+      player.currentEnemy?.maxHp || 1
+    );
+
+    logs.innerHTML = '';
+    player.logs.forEach((log) => {
+      const p = document.createElement('p');
+      p.textContent = log;
+      logs.appendChild(p);
+    });
+
+    if (end) {
+      const controlsAfterFight = document.createElement('div');
+      controlsAfterFight.classList.add('after-fight-controls');
+
+      const backBtn = document.createElement('button');
+      backBtn.textContent = 'Back to Main';
+      backBtn.addEventListener('click', () => {
+        createMain();
+      });
+
+      const newFightBtn = document.createElement('button');
+      newFightBtn.textContent = 'Start New Fight';
+      newFightBtn.addEventListener('click', () => {
+        player.currentEnemy = null;
+        saveStatus();
+        startFight();
+      });
+
+      controlsAfterFight.append(backBtn, newFightBtn);
+      addToWrapper(controlsAfterFight);
+    }
+  }
 
   function createControls() {
     const controlsWrapper = document.createElement('div');
@@ -351,15 +481,13 @@ function startFight() {
     const zoneWrapper = document.createElement('div');
     zoneWrapper.classList.add('zoneWrapper');
 
-    // Атака
     const attackZoneWrapper = document.createElement('div');
     attackZoneWrapper.classList.add('attackZoneWrapper');
-    attackZoneWrapper.textContent = '\u2694'; // меч
+    attackZoneWrapper.textContent = '\u2694';
 
-    // Защита
     const defenseZoneWrapper = document.createElement('div');
     defenseZoneWrapper.classList.add('defenseZoneWrapper');
-    defenseZoneWrapper.textContent = '\u{1F6E1}'; // щит
+    defenseZoneWrapper.textContent = '\u{1F6E1}';
 
     createZones(attackZoneWrapper, 'attack');
     createZones(defenseZoneWrapper, 'defense');
@@ -372,8 +500,7 @@ function startFight() {
     startFightBTN.disabled = true;
 
     startFightBTN.addEventListener('click', () => {
-      console.log('Selected attack:', selectedAttack);
-      console.log('Selected defense:', selectedDefense);
+      fightTurn(selectedAttack, selectedDefense, logs, updateUI);
     });
 
     controlsWrapper.append(text, zoneWrapper, startFightBTN);
@@ -431,14 +558,16 @@ function startFight() {
     player.name,
     player.avatar,
     player.hp,
-    player.maxHp
+    player.maxHp,
+    'player'
   );
 
   const enemy = createFighter(
     player.currentEnemy.name,
     player.currentEnemy.avatar,
     player.currentEnemy.hp,
-    player.currentEnemy.maxHp
+    player.currentEnemy.maxHp,
+    'enemy'
   );
 
   fightWrapper.append(main, controlsWrapper, enemy);
