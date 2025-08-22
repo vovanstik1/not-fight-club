@@ -3,7 +3,7 @@ const bodyElement = document.querySelector('body');
 
 let player = {
   name: '',
-  avatar: '../assets/avatars/default.png',
+  avatar: './assets/avatars/default.png',
   wins: 0,
   losses: 0,
   hp: 100,
@@ -15,7 +15,7 @@ let player = {
 const enemies = [
   {
     name: 'Hydra',
-    avatar: '../assets/avatars/hydra.png',
+    avatar: './assets/avatars/hydra.png',
     hp: 100,
     maxHp: 100,
     damageZone: 3,
@@ -23,7 +23,7 @@ const enemies = [
   },
   {
     name: 'Death Knight',
-    avatar: '../assets/avatars/death-knight.png',
+    avatar: './assets/avatars/death-knight.png',
     hp: 120,
     maxHp: 120,
     damageZone: 2,
@@ -31,7 +31,7 @@ const enemies = [
   },
   {
     name: 'Knight',
-    avatar: '../assets/avatars/knight.png',
+    avatar: './assets/avatars/knight.png',
     hp: 180,
     maxHp: 180,
     damageZone: 1,
@@ -125,15 +125,15 @@ function createHeader() {
 
   const buttons = [
     {
-      img: '../assets/icons/home.svg',
+      img: './assets/icons/home.svg',
       onClick: () => createMain(),
     },
     {
-      img: '../assets/icons/character.svg',
+      img: './assets/icons/character.svg',
       onClick: () => createCharacter(),
     },
     {
-      img: '../assets/icons/settings.svg',
+      img: './assets/icons/settings.svg',
       onClick: () => createSettings(),
     },
   ];
@@ -204,8 +204,8 @@ function createCharacter() {
 }
 // modal
 const cards = [
-  '../assets/avatars/default.png',
-  '../assets/avatars/default-2.png',
+  './assets/avatars/default.png',
+  './assets/avatars/default-2.png',
 ];
 
 function createModal() {
@@ -282,23 +282,23 @@ function createSettings() {
 const zones = [
   {
     name: 'Head',
-    src: '../assets/controls/head.png',
+    src: './assets/controls/head.png',
   },
   {
     name: 'Arms',
-    src: '../assets/controls/arms.png',
+    src: './assets/controls/arms.png',
   },
   {
     name: 'Body',
-    src: '../assets/controls/body.png',
+    src: './assets/controls/body.png',
   },
   {
     name: 'Shoulders',
-    src: '../assets/controls/shoulders.png',
+    src: './assets/controls/shoulders.png',
   },
   {
     name: 'Legs',
-    src: '../assets/controls/legs.png',
+    src: './assets/controls/legs.png',
   },
 ];
 function startFight() {
